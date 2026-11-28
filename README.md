@@ -60,16 +60,22 @@ with braga.open("braga.toml") as db:           # key defaults to ~/.braga/key
 
 One core, six ways to use it. Pick your language.
 
+> ⚠️ **Pre-release (`0.1.0`, Unreleased).** Nothing is published to PyPI, Maven Central, NuGet, or
+> GitHub Releases yet — those go live when the first `v0.1.0` tag is pushed. Until then, install
+> from source; each section shows how.
+
 ### 🦀 CLI (and core)
 
-Prebuilt binaries ship with every [release](https://github.com/artemidius/bRAGa/releases) for macOS
-(arm64), Linux (x64), and Windows (x64). Or build from source — Rust 1.89+:
+Rust 1.89+.
 
 ```sh
 git clone https://github.com/artemidius/bRAGa.git
 cd bRAGa
 cargo install --path crates/braga-cli
 ```
+
+The release pipeline builds standalone binaries for macOS (arm64), Linux (x64), and Windows (x64)
+on every `v*` tag — not yet live.
 
 ```sh
 braga init
@@ -80,11 +86,17 @@ braga doctor
 
 ### 🐍 Python
 
+Python 3.10+, plus Rust 1.89+ for a from-source install.
+
 ```sh
-pip install braga          # prebuilt wheels bundle the native core
+git clone https://github.com/artemidius/bRAGa.git
+cd bRAGa
+cargo build --release -p braga-ffi
+pip install ./python
 ```
 
-Requires Python 3.10+ (wheels need nothing else; from-source installs need Rust 1.89+).
+The release pipeline publishes platform wheels (bundling the native core) to PyPI on the first `v*`
+tag — `pip install braga` isn't live yet.
 
 ```python
 import braga
@@ -138,7 +150,15 @@ func main() {
 
 ### ☕ JVM (Java / Kotlin / Scala)
 
-Published to Maven Central with the native library bundled — Java 21+.
+Java 21+. Build the jar from source — the native library is bundled into it:
+
+```sh
+cargo build --release -p braga-ffi
+cd jvm && ./gradlew build     # → jvm/build/libs/braga-jvm-0.1.0.jar
+```
+
+The release pipeline publishes `dev.braga:braga-jvm:0.1.0` to Maven Central on the first `v*` tag —
+not yet live. Once it is:
 
 ```groovy
 // build.gradle
@@ -164,8 +184,14 @@ public class Demo {
 
 ### 🔷 .NET (C# / F#)
 
-Published to NuGet with native runtimes for `win-x64`, `osx-arm64`, `osx-x64`, `linux-x64`, and
-`linux-arm64` — .NET 8+.
+.NET 8+. Build from source — native runtimes for `win-x64`, `osx-arm64`, `osx-x64`, `linux-x64`,
+and `linux-arm64` are staged into the package:
+
+```sh
+cd dotnet && ./build.sh        # builds the core, runs tests, `dotnet pack`
+```
+
+The release pipeline publishes `Braga` to NuGet on the first `v*` tag — not yet live. Once it is:
 
 ```sh
 dotnet add package Braga
